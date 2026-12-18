@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05090d">
+<title>VGROMA AI — Future of Business Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070711;--panel:rgba(16,15,31,.78);--line:rgba(174,154,255,.19);--mint:#b59aff;--cyan:#67e8ff;--white:#f4f1ff;--muted:#a39bbd;--gold:#f0d49a;--pink:#ff8bd8}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,system-ui;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 24%,rgba(139,92,246,.15),transparent 34%),radial-gradient(ellipse at 88% 60%,rgba(49,210,255,.10),transparent 32%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.018) 50%,transparent 65%);z-index:-2}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.68}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);border-bottom:1px solid rgba(181,154,255,.16);background:rgba(7,7,17,.72);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;letter-spacing:.16em;font-size:15px}.brandmark{width:28px;height:28px;border:1px solid var(--mint);transform:rotate(45deg);position:relative;box-shadow:0 0 24px #b59aff66}.brandmark:before,.brandmark:after{content:"";position:absolute;inset:5px;border:1px solid var(--cyan)}.brandmark:after{inset:10px;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+nav{display:flex;gap:28px}nav a{font:11px "DM Mono";color:#9bb4af;text-decoration:none;letter-spacing:.12em}nav a:hover{color:var(--mint)}
+.header-right{display:flex;align-items:center;gap:12px}.live{font:10px "DM Mono";color:var(--mint);letter-spacing:.12em}.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:8px;box-shadow:0 0 12px var(--mint);animation:pulse 1.5s infinite}
+.btn{border:1px solid rgba(141,255,207,.45);background:linear-gradient(120deg,rgba(141,255,207,.13),rgba(103,234,255,.07));color:var(--white);padding:12px 17px;font:11px "DM Mono";letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.3s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}.btn:hover{background:var(--mint);color:#100b20;box-shadow:0 0 30px #b59aff55;transform:translateY(-2px)}
+main{max-width:1440px;margin:auto;padding:0 clamp(18px,5vw,76px)}
+.hero{min-height:690px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;position:relative;padding:48px 0 35px}
+.eyebrow{font:10px "DM Mono";color:var(--mint);letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+h1{font:500 clamp(48px,7vw,100px)/.94 "Space Grotesk";letter-spacing:-.075em;margin:25px 0 22px;max-width:700px}h1 span{display:block;background:linear-gradient(100deg,#f8f5ff 0%,#c7b8ff 34%,#67e8ff 68%,#ffb4df 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 42px #63ffe51c}
+.hero-copy{max-width:520px;color:#9db4af;line-height:1.8;font-size:14px}.hero-actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}.btn.primary{background:linear-gradient(110deg,#b59aff,#67eaff);color:#100b20;border:0;font-weight:700}.micro{margin-top:28px;font:10px "DM Mono";color:#66817b;letter-spacing:.1em}
+.stage{height:540px;position:relative;perspective:1000px;display:grid;place-items:center;isolation:isolate}
+.stage-glow{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#9b6dff24 0,rgba(73,178,255,.10) 34%,transparent 70%);filter:blur(15px);animation:breathe 5s ease-in-out infinite}
+.core-wrap{width:min(390px,78vw);aspect-ratio:1;position:relative;transform-style:preserve-3d;animation:float 7s ease-in-out infinite;transition:transform .18s ease-out}
+.core-wrap:before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid #b59aff55;transform:rotateX(72deg) rotateZ(-24deg);box-shadow:0 0 35px #67e8ff22,inset 0 0 25px #67e8ff18}
+.core-wrap:after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px dashed #67e8ff88;transform:rotateY(68deg) rotateX(24deg);animation:spin 22s linear infinite}
+.reactor{position:absolute;inset:20%;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(45deg)}
+.slab{position:absolute;inset:0;border:1px solid #b59affbb;background:linear-gradient(135deg,#b59aff1c,#67e8ff0d 55%,#ff8bd81c);box-shadow:inset 0 0 25px #b59aff22,0 0 30px #67e8ff22;backdrop-filter:blur(2px)}
+.slab:nth-child(1){transform:translateZ(34px)}.slab:nth-child(2){transform:translateZ(-34px) rotateZ(45deg);border-color:#67e8ff99}.slab:nth-child(3){transform:translateZ(70px) rotateZ(22deg);inset:12%;border-color:#d5c38b99}
+.reactor-core{position:absolute;inset:34%;transform:translateZ(92px) rotate(45deg);background:linear-gradient(135deg,#fff7e8,#c7b5ff 35%,#67e8ff 68%,#ff8bd8);box-shadow:0 0 22px #b59aff,0 0 70px #3effbd88,0 0 130px #67e8ff66;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:corepulse 3s ease-in-out infinite}
+.ring{position:absolute;inset:4%;border:1px solid #7affd566;border-radius:50%;transform:rotateX(72deg);animation:orbit 12s linear infinite}.ring.r2{inset:0 13%;border-color:#67e8ff88;transform:rotateY(68deg) rotateX(18deg);animation-duration:17s;animation-direction:reverse}.ring.r3{inset:17% -5%;border-color:#d7c38b66;transform:rotateX(82deg) rotateZ(55deg);animation-duration:24s}
+.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 18px var(--mint);top:10%;left:18%}.r2 .orbit-dot{background:var(--cyan);box-shadow:0 0 18px var(--cyan);top:76%;left:82%}
+.stage-label{position:absolute;font:9px "DM Mono";letter-spacing:.16em;color:#85b6a7}.stage-label.l1{top:13%;right:0}.stage-label.l2{bottom:17%;left:0}.stage-label.l3{bottom:9%;right:4%;color:var(--gold)}
+.data-tag{position:absolute;padding:10px 13px;border:1px solid #b59aff33;background:rgba(13,10,27,.82);backdrop-filter:blur(12px);font:9px "DM Mono";letter-spacing:.12em;color:#a7c7bd;box-shadow:0 12px 40px #0008;animation:tagfloat 5s ease-in-out infinite}.data-tag b{display:block;color:var(--mint);font:600 16px "Space Grotesk";margin-top:5px}.t1{top:18%;left:-2%}.t2{right:-2%;top:36%;animation-delay:-2s}.t3{bottom:15%;left:6%;animation-delay:-3s}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:42px 0 20px}.section-head h2{font:500 clamp(28px,4vw,48px) "Space Grotesk";letter-spacing:-.05em;margin:12px 0 0}.section-head p{font:10px "DM Mono";color:#73918a;letter-spacing:.12em}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric,.module,.assistant{border:1px solid var(--line);background:linear-gradient(145deg,rgba(25,19,43,.86),rgba(9,12,25,.88));position:relative;overflow:hidden;backdrop-filter:blur(16px)}
+.metric{padding:22px;min-height:140px;transition:.35s;transform-style:preserve-3d}.metric:before,.module:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#a2ffe70c 48%,transparent 72%);transform:translateX(-100%);transition:1s}.metric:hover:before,.module:hover:before{transform:translateX(100%)}.metric:hover{transform:translateY(-6px) rotateX(4deg);border-color:#b59aff77;box-shadow:0 20px 55px #00ffc014}
+.metric small{font:9px "DM Mono";color:#8ba69e;letter-spacing:.16em}.metric strong{display:block;font:500 32px "Space Grotesk";margin:17px 0 5px}.metric em{font:10px "DM Mono";color:var(--mint);font-style:normal}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.module{padding:24px;min-height:190px;transition:.35s;cursor:pointer}.module:hover{transform:translateY(-5px);border-color:#67eaff77;box-shadow:0 20px 60px #00bfff12}.module .num{font:10px "DM Mono";color:var(--mint)}.module h3{font:600 21px "Space Grotesk";margin:25px 0 8px}.module p{font-size:12px;line-height:1.7;color:#8da9a2;margin:0}.module .arrow{position:absolute;right:22px;top:20px;color:#80ffe0;font-size:20px}
+.assistant{margin:58px 0 90px;padding:clamp(22px,4vw,42px);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.assistant h2{font:500 clamp(30px,4vw,52px)/1 "Space Grotesk";letter-spacing:-.06em;margin:18px 0}.assistant p{color:#91aaa3;font-size:13px;line-height:1.8}.voice-panel{border:1px solid #b59aff36;background:#0b0a18;padding:20px}.voice-top{display:flex;justify-content:space-between;font:9px "DM Mono";color:#82a69b;letter-spacing:.14em}.wave{height:75px;display:flex;align-items:center;justify-content:center;gap:4px;margin:12px 0}.wave i{width:3px;height:var(--h);background:linear-gradient(var(--cyan),var(--mint));border-radius:4px;opacity:.7;transform-origin:center;transition:height .2s}.wave.active i{animation:wave .7s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-0.045s)}.voice-controls{display:flex;gap:9px;flex-wrap:wrap}.voice-controls select,.voice-controls input{background:#17142a;color:#dffbf1;border:1px solid #b59aff3b;padding:11px;font:11px "DM Mono";min-width:0;flex:1 1 145px}.voice-controls button{flex:1 1 145px}.response{font-size:12px;color:#b7d2c9;line-height:1.6;margin-top:13px;min-height:38px}
+footer{border-top:1px solid #b59aff1c;padding:25px clamp(18px,5vw,76px);font:9px "DM Mono";color:#58736c;letter-spacing:.12em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@keyframes spin{to{transform:rotateY(68deg) rotateX(24deg) rotateZ(360deg)}}@keyframes orbit{to{rotate:360deg}}@keyframes float{0%,100%{transform:translateY(0) rotateX(-3deg) rotateY(4deg)}50%{transform:translateY(-15px) rotateX(4deg) rotateY(-5deg)}}@keyframes breathe{50%{transform:scale(1.18);opacity:.6}}@keyframes corepulse{50%{filter:brightness(1.35);transform:translateZ(92px) rotate(135deg) scale(.88)}}@keyframes pulse{50%{opacity:.3;box-shadow:0 0 2px var(--mint)}}@keyframes tagfloat{50%{transform:translateY(-10px)}}@keyframes wave{to{transform:scaleY(.18);opacity:.35}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:unset;padding-top:65px}.hero-copy{max-width:650px}.stage{height:460px;margin-top:0}.metrics{grid-template-columns:repeat(2,1fr)}.assistant{grid-template-columns:1fr}.modules{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:560px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.metric,.module,.assistant{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.noise{display:none}.stage-glow{filter:none}.core-wrap{animation-duration:12s}.ring.r3{display:none}header{height:64px}.brand{font-size:12px}.live{display:none}.hero{padding-top:48px}.stage{height:370px;margin:0 -8px}.core-wrap{width:min(310px,80vw)}.data-tag{font-size:8px;padding:8px}.t1{left:0}.t2{right:0}.stage-label{font-size:8px}.metrics{gap:8px}.metric{padding:15px;min-height:120px}.metric strong{font-size:25px}.modules{grid-template-columns:1fr}.module{min-height:155px}.assistant{margin:40px 0 55px}.section-head{align-items:start;gap:10px;flex-direction:column}.section-head p{margin:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Mobile stability: keep native vertical touch scrolling responsive. */
+html,body{min-height:100%;height:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+body{position:relative}
+#fx,.noise{pointer-events:none}
+@media(max-width:700px){
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,7,17,.96)}
+  .metric,.module,.assistant,.data-tag{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .stage-glow{filter:none;opacity:.7}
+  .core-wrap,.ring,.stage-glow,.data-tag,.live:before{animation-duration:10s}
+  .metric,.module{transition:transform .18s ease,border-color .18s ease}
+  .metric:hover,.module:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div class="noise"></div>
+<header><div class="brand"><span class="brandmark"></span>VGROMA <span style="color:var(--mint)">AI</span></div><nav><a href="#intelligence">INTELLIGENCE</a><a href="#ecosystem">ECOSYSTEM</a><a href="#concierge">VOICE AI</a></nav><div class="header-right"><span class="live">SYSTEM ONLINE</span><button class="btn" onclick="document.querySelector('#concierge').scrollIntoView({behavior:'smooth'})">Launch demo ↗</button></div></header>
+<main>
+<section class="hero">
+ <div class="hero-text"><div class="eyebrow">THE NEXT BUSINESS INTERFACE · 001</div><h1>Business,<br><span>in a new dimension.</span></h1><p class="hero-copy">One intelligent operating space for inventory, sales, customers and decisions. Built to make everyday business operations simpler, clearer and more connected.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#ecosystem').scrollIntoView({behavior:'smooth'})">Explore the system ↗</button><button class="btn" onclick="document.querySelector('#concierge').scrollIntoView({behavior:'smooth'})">Experience voice AI</button></div><div class="micro">INDIA FIRST. GLOBAL NEXT. &nbsp; / &nbsp; CONCEPT EXPERIENCE 01.26</div></div>
+ <div class="stage" id="stage"><div class="stage-glow"></div><div class="core-wrap" id="core"><div class="ring"><span class="orbit-dot"></span></div><div class="ring r2"><span class="orbit-dot"></span></div><div class="ring r3"></div><div class="reactor"><div class="slab"></div><div class="slab"></div><div class="slab"></div><div class="reactor-core"></div></div></div><div class="data-tag t1">LIVE OPERATIONS<b>CONNECTED</b></div><div class="data-tag t2">AI ENGINE<b>READY / DEMO</b></div><div class="data-tag t3">BUSINESS SIGNAL<b>+ REAL-TIME VISION</b></div><div class="stage-label l1">VG / CORE ARCHITECTURE</div><div class="stage-label l2">SPATIAL INTELLIGENCE INTERFACE</div><div class="stage-label l3">NO GLOBE. JUST INTELLIGENCE.</div></div>
+</section>
+<section id="intelligence" class="reveal"><div class="section-head"><div><div class="eyebrow">01 / BUSINESS INTELLIGENCE</div><h2>Your business, at a glance.</h2></div><p>DEMO DATA · NOT LIVE BUSINESS RECORDS</p></div><div class="metrics"><div class="metric"><small>MONTHLY SALES</small><strong>₹2.48L</strong><em>↗ Sample metric</em></div><div class="metric"><small>INVENTORY ITEMS</small><strong>1,284</strong><em>● Sample metric</em></div><div class="metric"><small>PAYMENTS PENDING</small><strong>₹18.6K</strong><em>● Sample metric</em></div><div class="metric"><small>ORDERS TRACKED</small><strong>096</strong><em>↗ Sample metric</em></div></div></section>
+<section id="ecosystem" class="reveal"><div class="section-head"><div><div class="eyebrow">02 / CONNECTED ECOSYSTEM</div><h2>Every operation. One intelligence.</h2></div><p>SELECT A MODULE TO EXPLORE</p></div><div class="modules"><article class="module" onclick="moduleInfo('Inventory Intelligence','Track sample stock levels, low-stock alerts and product movement.')"><span class="num">MODULE / 01</span><span class="arrow">↗</span><h3>Inventory Intelligence</h3><p>Know what is available, what is moving and what needs attention.</p></article><article class="module" onclick="moduleInfo('Sales & Orders','Review sample sales, orders and customer activity.')"><span class="num">MODULE / 02</span><span class="arrow">↗</span><h3>Sales & Orders</h3><p>Bring daily orders and sales activity into one clear view.</p></article><article class="module" onclick="moduleInfo('Payments & Ledger','Organise sample dues, received payments and ledger summaries.')"><span class="num">MODULE / 03</span><span class="arrow">↗</span><h3>Payments & Ledger</h3><p>Understand pending payments and cash movement with clarity.</p></article><article class="module" onclick="moduleInfo('Customer Desk','Keep customer records and order conversations organised.')"><span class="num">MODULE / 04</span><span class="arrow">↗</span><h3>Customer Desk</h3><p>Customer context and business conversations, connected.</p></article><article class="module" onclick="moduleInfo('Expense Control','Categorise sample operating costs and view spending patterns.')"><span class="num">MODULE / 05</span><span class="arrow">↗</span><h3>Expense Control</h3><p>See where money goes and keep everyday expenses visible.</p></article><article class="module" onclick="moduleInfo('Decision Intelligence','Explore summaries grounded in business records, with uncertainty made clear.')"><span class="num">MODULE / 06</span><span class="arrow">↗</span><h3>Decision Intelligence</h3><p>Useful summaries that distinguish known facts from estimates.</p></article></div></section>
+<section id="concierge" class="assistant reveal"><div><div class="eyebrow">03 / VOICE-FIRST INTERFACE</div><h2>Talk to your<br><span style="color:var(--mint)">business system.</span></h2><p>Choose a language and try a demo voice interaction. Speech recognition and speech voices depend on browser and device support. This demo uses sample responses, not a connected AI service.</p><div class="micro">TELUGU · HINDI · ENGLISH / BROWSER VOICE DEMO</div></div><div class="voice-panel"><div class="voice-top"><span>VGROMA CONCIERGE</span><span id="voiceState">STANDBY</span></div><div class="wave" id="wave"></div><div class="voice-controls"><select id="lang" aria-label="Assistant language">
+<option value="te-IN">తెలుగు · Telugu</option><option value="hi-IN">हिन्दी · Hindi</option>
+<option value="en-IN">English · India</option><option value="ta-IN">தமிழ் · Tamil</option>
+<option value="kn-IN">ಕನ್ನಡ · Kannada</option><option value="ml-IN">മലയാളം · Malayalam</option>
+<option value="mr-IN">मराठी · Marathi</option><option value="bn-IN">বাংলা · Bengali</option>
+<option value="ur-IN">اردو · Urdu</option></select>
+<select id="voiceChoice" aria-label="Voice style"><option value="auto">Natural voice · Auto</option></select>
+<button class="btn primary" id="speak">START SPEAKING</button><button class="btn" id="play">PLAY RESPONSE</button></div><div class="response" id="response">Select a language and voice style, then tap START SPEAKING. Available voices depend on your phone and browser.</div></div></section>
+</main><footer><span>VGROMA AI © CONCEPT PROTOTYPE</span><span>INDIA FIRST. GLOBAL NEXT.</span><span>DEMO DATA · NOT FOR LIVE BUSINESS USE</span></footer>
+<script>
+// Ambient particle field: lightweight canvas VFX, responsive to pointer movement.
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');let W,H,dpr,pts=[],mx=.5,my=.5;
+function resize(){dpr=Math.min(devicePixelRatio||1,innerWidth<700?1:1.5);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);pts=Array.from({length:Math.min(innerWidth<700?24:65,Math.floor(W/(innerWidth<700?18:14)))},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*1+.25,r:Math.random()*1.3+.3,v:(Math.random()-.5)*.18}))}
+addEventListener('resize',resize);resize();addEventListener('pointermove',e=>{mx=e.clientX/W;my=e.clientY/H;const core=document.getElementById('core');if(innerWidth>700)core.style.transform=`rotateX(${(my-.5)*-13}deg) rotateY(${(mx-.5)*16}deg)`});
+let lastFrame=0,rafId=0,scrollTimer=0,isScrolling=false;
+function draw(ts=0){rafId=0;if(document.hidden||isScrolling)return;if(ts-lastFrame>=48){lastFrame=ts;ctx.clearRect(0,0,W,H);for(let i=0;i<pts.length;i++){let p=pts[i];p.y-=p.v;if(p.y<0)p.y=H;if(p.y>H)p.y=0;p.x+=Math.sin(p.y*.003+i)*.12;let dx=p.x-mx*W,dy=p.y-my*H;let a=Math.max(0,1-Math.hypot(dx,dy)/210);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${a>.2?'103,255,210':'100,190,175'},${.12+p.z*.36+a*.5})`;ctx.fill();if(a>.35){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx*W,my*H);ctx.strokeStyle=`rgba(103,232,255,${a*.09})`;ctx.stroke()}}}rafId=requestAnimationFrame(draw);}
+function startFX(){if(!rafId&&!document.hidden&&!isScrolling)rafId=requestAnimationFrame(draw)}
+function stopFX(){if(rafId){cancelAnimationFrame(rafId);rafId=0}}
+addEventListener('scroll',()=>{isScrolling=true;stopFX();clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{isScrolling=false;startFX()},260)},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFX();else startFX()});
+startFX();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function moduleInfo(title,desc){document.getElementById('response').textContent=title+' — '+desc;document.querySelector('#concierge').scrollIntoView({behavior:'smooth'})}
+const wave=document.getElementById('wave');for(let i=0;i<40;i++){let b=document.createElement('i');b.style.setProperty('--h',(10+Math.random()*48)+'px');b.style.setProperty('--i',i);wave.appendChild(b)}
+const lang=document.getElementById('lang'),response=document.getElementById('response'),state=document.getElementById('voiceState'),voiceChoice=document.getElementById('voiceChoice');
+let lastReply='';
+const replies={
+'te-IN':'మీ నమూనా స్టాక్ వివరాలు సిద్ధంగా ఉన్నాయి. ఇది డెమో సమాచారం మాత్రమే. నిజమైన వ్యాపార డేటా ఇంకా కనెక్ట్ కాలేదు.',
+'hi-IN':'आपका नमूना स्टॉक विवरण तैयार है। यह केवल डेमो जानकारी है। वास्तविक व्यावसायिक डेटा अभी कनेक्ट नहीं है।',
+'en-IN':'Your sample stock summary is ready. This is demo information only. Live business records are not connected yet.',
+'ta-IN':'உங்கள் மாதிரி சரக்கு விவரங்கள் தயாராக உள்ளன. இது டெமோ தகவல் மட்டுமே. உண்மையான வணிகத் தரவு இன்னும் இணைக்கப்படவில்லை.',
+'kn-IN':'ನಿಮ್ಮ ಮಾದರಿ ಸ್ಟಾಕ್ ವಿವರಗಳು ಸಿದ್ಧವಾಗಿವೆ. ಇದು ಡೆಮೊ ಮಾಹಿತಿ ಮಾತ್ರ. ನಿಜವಾದ ವ್ಯವಹಾರ ಡೇಟಾ ಇನ್ನೂ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ.',
+'ml-IN':'നിങ്ങളുടെ മാതൃക സ്റ്റോക്ക് വിവരങ്ങൾ തയ്യാറാണ്. ഇത് ഡെമോ വിവരം മാത്രമാണ്. യഥാർത്ഥ ബിസിനസ് ഡാറ്റ ഇതുവരെ ബന്ധിപ്പിച്ചിട്ടില്ല.',
+'mr-IN':'तुमच्या नमुना स्टॉकची माहिती तयार आहे. ही फक्त डेमो माहिती आहे. वास्तविक व्यवसाय डेटा अजून जोडलेला नाही.',
+'bn-IN':'আপনার নমুনা স্টকের বিবরণ প্রস্তুত। এটি শুধুমাত্র ডেমো তথ্য। প্রকৃত ব্যবসার তথ্য এখনও সংযুক্ত নয়.',
+'ur-IN':'آپ کے نمونے کے اسٹاک کی تفصیلات تیار ہیں۔ یہ صرف ڈیمو معلومات ہیں۔ اصل کاروباری ڈیٹا ابھی منسلک نہیں ہے.'
+};
+function setReply(){lastReply=replies[lang.value]||replies['en-IN'];response.textContent=lastReply;return lastReply;}
+function getVoicesForLanguage(){
+ const base=lang.value.split('-')[0].toLowerCase();
+ return (window.speechSynthesis?.getVoices?.()||[]).filter(v=>(v.lang||'').toLowerCase().startsWith(base+'-')||(v.lang||'').toLowerCase()===base);
+}
+function refreshVoiceList(){
+ const previous=voiceChoice.value,voices=getVoicesForLanguage();
+ voiceChoice.innerHTML='<option value="auto">Natural voice · Auto</option>';
+ voices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(v.name||'Device voice')+' · '+v.lang;voiceChoice.appendChild(o);});
+ if([...voiceChoice.options].some(o=>o.value===previous))voiceChoice.value=previous;
+ if(!voices.length)response.textContent='No installed '+lang.options[lang.selectedIndex].text+' speech voice is available on this device/browser. Install its voice in Android Text-to-speech settings, reopen Chrome, and reload this page.';
+}
+function selectedVoice(){
+ const voices=getVoicesForLanguage();
+ if(voiceChoice.value!=='auto')return voices[Number(voiceChoice.value)]||null;
+ return voices.find(v=>v.localService)||voices[0]||null;
+}
+function speakReply(){
+ if(!('speechSynthesis'in window)){state.textContent='VOICE NOT SUPPORTED';response.textContent='Speech playback is not supported in this browser.';return;}
+ const voice=selectedVoice();
+ if(!voice){state.textContent='VOICE UNAVAILABLE';response.textContent='No matching '+lang.options[lang.selectedIndex].text+' voice is installed. VGROMA will not silently switch languages.';return;}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(lastReply||setReply());
+ u.lang=lang.value;u.voice=voice;u.rate=.94;u.pitch=1.08;u.volume=1;
+ u.onstart=()=>{state.textContent='SPEAKING · '+voice.name;wave.classList.add('active');};
+ u.onend=()=>{state.textContent='STANDBY';wave.classList.remove('active');};
+ u.onerror=()=>{state.textContent='VOICE ERROR';wave.classList.remove('active');};
+ speechSynthesis.speak(u);
+}
+document.getElementById('play').onclick=()=>{if(!lastReply)setReply();speakReply();};
+let activeRecognition=null;
+document.getElementById('speak').onclick=async()=>{
+ setReply();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){state.textContent='MIC NOT SUPPORTED';response.textContent='Speech recognition is unavailable in this browser. Try current Chrome; PLAY RESPONSE tests speaker output separately.';return;}
+ if(!window.isSecureContext){state.textContent='HTTPS REQUIRED';response.textContent='Microphone access needs this page to be opened from its secure https:// website in Chrome.';return;}
+ if(activeRecognition){try{activeRecognition.abort();}catch(e){}activeRecognition=null;}
+ try{
+  if(navigator.mediaDevices?.getUserMedia){const stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(t=>t.stop());}
+  const rec=new SR();activeRecognition=rec;rec.lang=lang.value;rec.interimResults=false;rec.maxAlternatives=1;
+  state.textContent='LISTENING';response.textContent='Microphone ready. Speak now…';wave.classList.add('active');
+  rec.onresult=e=>{const said=e.results?.[0]?.[0]?.transcript||'';lastReply=replies[lang.value]||replies['en-IN'];response.textContent=said?'Heard: “'+said+'”. Demo reply: '+lastReply:'No speech was detected. Please try again.';if(said)speakReply();};
+  rec.onnomatch=()=>{state.textContent='NOT RECOGNISED';wave.classList.remove('active');response.textContent='I could not recognise that speech. Please speak clearly and try again.';};
+  rec.onerror=e=>{state.textContent='MIC ERROR · '+e.error;wave.classList.remove('active');response.textContent='Microphone error: '+e.error+'. Check Chrome site permission and Android microphone privacy toggle. If the error is network, check internet; speech recognition may need an online service.';};
+  rec.onend=()=>{if(activeRecognition===rec)activeRecognition=null;if(state.textContent==='LISTENING'){state.textContent='STANDBY';wave.classList.remove('active');}};
+  rec.start();
+ }catch(e){activeRecognition=null;state.textContent='MIC ERROR';wave.classList.remove('active');const reason=e?.name==='NotAllowedError'?'Microphone permission was denied. Allow microphone for this HTTPS site in Chrome.':e?.name==='NotFoundError'?'No microphone was found on this device.':'Could not start microphone. Check Chrome permission, Android microphone privacy toggle, and internet connection.';response.textContent=reason;}
+};
+lang.onchange=()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();lastReply='';state.textContent='LANGUAGE SET';refreshVoiceList();};
+voiceChoice.onchange=()=>{const v=selectedVoice();state.textContent=v?'VOICE SELECTED':'AUTO VOICE';};
+if('speechSynthesis'in window){refreshVoiceList();speechSynthesis.onvoiceschanged=refreshVoiceList;setTimeout(refreshVoiceList,700);setTimeout(refreshVoiceList,1800);}
+</script></body></html>
